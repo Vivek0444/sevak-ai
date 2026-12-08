@@ -1,0 +1,15 @@
+# Never upload local secrets or build output; Vercel builds the site from source.
+.env
+.env.*
+!.env.local.example
+node_modules
+.next
+.next-dev
+out
+android
+*.apk
+*.aab
+*.jks
+*.keystore
+*.tsbuildinfo
+.DS_Store

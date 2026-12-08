@@ -42,3 +42,6 @@ CLAUDE.md
 *.jks
 *.keystore
 *.p12
+
+# Vercel project link (local)
+.vercel
