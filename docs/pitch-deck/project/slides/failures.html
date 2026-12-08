@@ -1,0 +1,23 @@
+<section id="failures" class="dark" data-transition="fade">
+<p class="eyebrow in" style="--i:0">Failure handling &amp; trust</p>
+<h2 class="title in" style="--i:1">When things fail, a person takes over</h2>
+<div class="ftab">
+<div class="frow fh in" style="--i:2"><p class="fc">Failure</p><p class="fc">How we notice</p><p class="fc">What happens</p><p class="fc">Person takes over</p><p class="fc">Status</p></div>
+<div class="frow in" style="--i:3"><p class="fname">Language misread</p><p class="fc">Low confidence, or the citizen taps “Not right”</p><p class="fc">One clarifying question; original voice kept</p><p class="fc human">Still unclear: a reviewer listens</p><div class="fstat"><p class="st next">NEXT</p></div></div>
+<div class="frow in" style="--i:4"><p class="fname">Wrong category</p><p class="fc">Citizen edits the summary; officer edits on review</p><p class="fc">Fixed before routing; change logged</p><p class="fc human">Officer confirms every category</p><div class="fstat"><p class="st next">NEXT</p></div></div>
+<div class="frow in" style="--i:5"><p class="fname">Network failure</p><p class="fc">Phone offline or the send fails (works today)</p><p class="fc">Form kept for retry today; saved queue and auto-sync next</p><p class="fc human">Not needed</p><div class="fstat"><p class="st partial">PARTIAL</p></div></div>
+<div class="frow in" style="--i:6"><p class="fname">Duplicate reports</p><p class="fc">Nearby same-category reports shown before submit (works today)</p><p class="fc">Citizen upvotes the existing case instead</p><p class="fc human">Only an officer can merge cases</p><div class="fstat"><p class="st partial">PARTIAL</p></div></div>
+<div class="frow in" style="--i:7"><p class="fname">False “resolved”</p><p class="fc">Citizen gets a window to confirm the after-photo</p><p class="fc">A dispute reopens the case</p><p class="fc human">Supervisor reviews; the AI role cannot close cases</p><div class="fstat"><p class="st next">NEXT</p></div></div>
+<div class="frow in" style="--i:8"><p class="fname">Wrong department</p><p class="fc">Officer rejects the suggestion; its reason is shown</p><p class="fc">Reassigned; routing table corrected</p><p class="fc human">Officer approves every assignment</p><div class="fstat"><p class="st next">NEXT</p></div></div>
+<div class="frow in" style="--i:9"><p class="fname">AI service down</p><p class="fc">Timeout or failed health check</p><p class="fc">Report still saved with the manual category picker (works today)</p><p class="fc human">Coordinator clears the backlog</p><div class="fstat"><p class="st partial">PARTIAL</p></div></div>
+<div class="frow in" style="--i:10"><p class="fname">Spam or fake reports</p><p class="fc">No automatic check yet; rate limits and phone OTP next</p><p class="fc">Suspicious reports held for review</p><p class="fc human">Moderator removes; GPS spoofing not yet detected</p><div class="fstat"><p class="st next">NEXT</p></div></div>
+</div>
+<div class="foot"><p class="fl">“Works today” = LIVE in the current app; everything else is the planned design · labels as on slide 4</p><p class="fl">07</p></div>
+<aside>This slide is about the day things go wrong. Eight failures, and for each one: how we notice, what happens, and where a person takes over.
+
+Highlight three. Language misread: the citizen always sees a summary card and can tap “Not right”; low confidence triggers one clarifying question; the original voice note is kept, and if it is still unclear a reviewer listens. Network failure: today the app detects being offline and keeps the form so the citizen can retry; a saved queue with automatic sync is next. False resolved: the citizen gets a window to confirm the after-photo, a dispute reopens the case, and the AI role will have no permission to close a case at all.
+
+Be honest on the last row: there is no automatic spam check yet, and we do not detect GPS spoofing. Checking that a location falls inside Nashik’s wards is not anti-spoofing. Rate limits and phone OTP are next.
+
+The rule holds on every row: AI recommends, humans decide, citizens can challenge. (About 40 seconds.)</aside>
+</section>

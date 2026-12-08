@@ -1,0 +1,14 @@
+{
+  "appId": "in.sevak.nashik",
+  "appName": "SEVAK",
+  "webDir": "out",
+  "android": {
+    "backgroundColor": "#003580"
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "native",
+      "style": "LIGHT"
+    }
+  }
+}

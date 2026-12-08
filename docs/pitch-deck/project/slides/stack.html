@@ -1,0 +1,29 @@
+<section id="stack" data-transition="fade">
+<p class="eyebrow in" style="--i:0">Technical architecture &amp; feasibility</p>
+<h2 class="title in" style="--i:1">The reporting foundation already runs</h2>
+<div class="arch">
+<div class="arch-row">
+<div class="abox in" style="--i:2"><p class="anum">1 · Citizen apps</p><p class="aline"><span class="k-live">LIVE</span> Next.js 14 web app and Android app (Capacitor), one codebase</p><p class="aline"><span class="k-live">LIVE</span> photo, GPS, category; ward found on the phone</p><p class="aline"><span class="k-next">NEXT</span> voice notes</p></div>
+<div class="ahor fade" style="--i:3"><x-shape kind="arrow-right" class="ahor-shape"></x-shape></div>
+<div class="abox in" style="--i:3"><p class="anum">2 · Backend &amp; database</p><p class="aline"><span class="k-live">LIVE</span> Supabase: Postgres, photo storage, sign-in</p><p class="aline"><span class="k-live">LIVE</span> row-level security on every table</p><p class="aline"><span class="k-dev">IN DEVELOPMENT</span> admin-only write rules, written but not applied</p></div>
+<div class="ahor fade" style="--i:4"><x-shape kind="arrow-right" class="ahor-shape"></x-shape></div>
+<div class="abox ai in" style="--i:4"><p class="anum">3 · AI worker</p><p class="aline"><span class="k-next">NEXT</span> Python worker on a free tier, jobs queued in Postgres</p><p class="aline"><span class="k-next">NEXT</span> speech-to-text, translation, case extraction</p><p class="aline"><span class="k-next">NEXT</span> candidates, untested: IndicConformer or Whisper, IndicTrans2, an open-weight LLM</p></div>
+</div>
+<div class="avert"><div class="avert-cell fade" style="--i:5"><x-shape kind="arrow-down" class="avert-shape"></x-shape></div></div>
+<div class="arch-row">
+<div class="abox in" style="--i:7"><p class="anum">6 · Tracking &amp; alerts</p><p class="aline"><span class="k-live">LIVE</span> public timeline, votes, comments; escalation at 50 votes</p><p class="aline"><span class="k-next">NEXT</span> app and SMS alerts</p><p class="aline"><span class="k-next">NEXT</span> municipal API, simulated first</p></div>
+<div class="ahor fade" style="--i:7"><x-shape kind="arrow-left" class="ahor-shape"></x-shape></div>
+<div class="abox human in" style="--i:6"><p class="anum">5 · Human review</p><p class="aline"><span class="k-dev">IN DEVELOPMENT</span> officer status updates with after-photos</p><p class="aline"><span class="k-next">NEXT</span> approval queue for AI suggestions; named sign-off</p></div>
+<div class="ahor fade" style="--i:6"><x-shape kind="arrow-left" class="ahor-shape"></x-shape></div>
+<div class="abox in" style="--i:5"><p class="anum">4 · Rules &amp; geo</p><p class="aline"><span class="k-live">LIVE</span> 31 Nashik ward polygons; ~150 m duplicate rule</p><p class="aline"><span class="k-next">NEXT</span> category × ward routing table; priority score</p><p class="aline"><span class="k-next">NEXT</span> text and photo similarity</p></div>
+</div>
+</div>
+<div class="foot"><p class="fl">Free tiers and open models only · prototype data is synthetic · no keys in the repository · labels as on slide 4</p><p class="fl">08</p></div>
+<aside>Read the diagram as a loop: citizen apps, backend, AI worker, then rules and geography, human review, and tracking back to the citizen.
+
+What is verified in our repository today: a Next.js 14 web app and an Android app built from the same code with Capacitor; Supabase with Postgres, photo storage and sign-in; row-level security switched on for every table; 31 Nashik ward polygons that place a report in its ward on the phone; a duplicate rule for the same category within about 150 metres; and a public timeline with votes, comments and automatic escalation at 50 votes.
+
+In development: the admin-only database rules and the officer console that uses them. They are written but not yet applied to the live database, so we label them honestly.
+
+Next: the Python AI worker and everything in the orange box. The models listed are candidates we have not tested yet. The municipal API and SMS will be simulated first; no government system is connected. Everything runs on free tiers with synthetic data, and no keys are committed. (About 35 seconds.)</aside>
+</section>

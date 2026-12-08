@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SEVAK AI — Agent Card — Team Sevak</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400..800&family=Inter:wght@400;500;600;700&family=Mukta:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+  @page { size: A4; margin: 8mm 9mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', Arial, sans-serif; font-size: 7.5pt; line-height: 1.3; color: #2E3748; background: #fff; }
+  b { color: #0F1A2E; }
+  .head { background: #0B1B3A; color: #F7F4EC; border-radius: 9px; padding: 9px 14px; display: flex; align-items: center; gap: 12px; }
+  .head svg { flex: none; }
+  .head h1 { font-family: 'Bricolage Grotesque', Arial, sans-serif; font-size: 17pt; line-height: 1.05; }
+  .head .sub { font-size: 8.5pt; color: #B9C6DE; margin-top: 2px; }
+  .head .meta { margin-left: auto; text-align: right; font-size: 7.6pt; color: #B9C6DE; line-height: 1.5; }
+  .head .meta b { color: #F4A340; }
+  .legend { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px 12px; margin: 6px 0; padding: 6px 10px; border: 1px solid #DAD4C6; border-radius: 8px; }
+  .lg { display: flex; align-items: center; gap: 6px; }
+  .st { display: inline-block; font-size: 6.6pt; font-weight: 700; letter-spacing: 0.4px; padding: 0.5px 5px; border-radius: 4px; white-space: nowrap; vertical-align: 0.5px; }
+  .live { background: #DCF0E3; color: #145C36; }
+  .partial { background: #DCE6F7; color: #1E3A78; }
+  .indev { background: #EADFF5; color: #5B2A8C; }
+  .next { background: #FCE4C8; color: #8A3B06; }
+  .sim { background: #E4E1D9; color: #3F3A30; }
+  .prop { background: #F7F4EC; color: #7A3A0A; border: 1px dashed #B4500F; padding: 0 4.5px; }
+  .purpose { margin-bottom: 6px; padding: 6px 10px; border-left: 4px solid #F4A340; background: #F5F3EE; border-radius: 0 8px 8px 0; font-size: 8.2pt; color: #0F1A2E; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 8px; }
+  .box { border: 1px solid #DAD4C6; border-radius: 8px; padding: 4px 8px 5px; }
+  .box.full { grid-column: 1 / 3; }
+  h2 { font-family: 'Bricolage Grotesque', Arial, sans-serif; font-size: 9.6pt; color: #0F1A2E; margin-bottom: 3px; }
+  h2 .n { font-size: 7.4pt; font-weight: 700; color: #B4500F; letter-spacing: 1px; margin-right: 4px; }
+  p + p { margin-top: 2px; }
+  ul { padding-left: 11px; }
+  li { margin: 1px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 7.3pt; line-height: 1.28; }
+  th { text-align: left; font-weight: 700; color: #0F1A2E; border-bottom: 1.4px solid #0F1A2E; padding: 1.5px 4px; }
+  td { border-bottom: 1px solid #E6E1D6; padding: 2px 4px; vertical-align: top; }
+  code, .mono { font-family: 'JetBrains Mono', Menlo, monospace; font-size: 6.9pt; }
+  .schema { background: #F5F3EE; border-radius: 6px; padding: 4px 6px; margin-top: 3px; line-height: 1.4; }
+  .mr { font-family: 'Mukta', 'Inter', sans-serif; }
+  .k { font-weight: 700; }
+  .k-live { color: #145C36; font-weight: 700; }
+  .k-indev { color: #5B2A8C; font-weight: 700; }
+  .k-next { color: #8A3B06; font-weight: 700; }
+  .note { font-size: 7.1pt; color: #5A6378; margin-top: 3px; }
+  .motto { margin-top: 5px; text-align: center; font-family: 'Bricolage Grotesque', Arial, sans-serif; font-weight: 700; font-size: 10pt; color: #B4500F; }
+  .foot { font-family: Inter, sans-serif; font-weight: 400; font-size: 7pt; color: #5A6378; margin-left: 8px; }
+</style>
+</head>
+<body>
+
+<div class="head">
+  <svg width="38" height="38" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-label="SEVAK logo"><path d="M4 30c0-8.837 7.163-16 16-16s16 7.163 16 16" stroke="#F7F4EC" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.5"/><circle cx="20" cy="14" r="3.4" fill="#F4A340"/><path d="M14 28c0-3.6 2.7-6.4 6-6.4s6 2.8 6 6.4" fill="#F4A340"/><circle cx="9" cy="20" r="2.6" fill="#F7F4EC" opacity="0.8"/><path d="M4.5 30.5c0-2.9 2-5.1 4.5-5.1s4.5 2.2 4.5 5.1" fill="#F7F4EC" opacity="0.8"/><circle cx="31" cy="20" r="2.6" fill="#F7F4EC" opacity="0.8"/><path d="M26.5 30.5c0-2.9 2-5.1 4.5-5.1s4.5 2.2 4.5 5.1" fill="#F7F4EC" opacity="0.8"/></svg>
+  <div>
+    <h1>SEVAK AI · Agent Card</h1>
+    <div class="sub">Civic grievance agent for Bharat · Team Sevak</div>
+  </div>
+  <div class="meta">
+    <b>Code Relay 5.0</b> · IIT Bhubaneswar · Web2 track<br>
+    AI for Bharat · 01 Governance &amp; Public Services · pilot city: Nashik<br>
+    GitHub: &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; Live demo: &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;
+  </div>
+</div>
+
+<div class="legend">
+  <div class="lg"><span class="st live">LIVE</span> Verified, working in the app</div>
+  <div class="lg"><span class="st partial">PARTIAL</span> Some parts work; not the full flow</div>
+  <div class="lg"><span class="st indev">IN DEVELOPMENT</span> Being built or tested</div>
+  <div class="lg"><span class="st next">NEXT</span> Planned future functionality</div>
+  <div class="lg"><span class="st sim">SIMULATED</span> Shown with a mock integration</div>
+  <div class="lg"><span class="st prop">PROPOSED</span> Target, pilot plan or model</div>
+</div>
+
+<div class="purpose"><b>Purpose.</b> Turn a citizen’s complaint, in their own language, into a structured case (category, ward, duplicates, suggested department) that an officer approves and the citizen can track and verify. It does not control departments or guarantee a fix.</div>
+
+<div class="grid">
+
+  <div class="box">
+    <h2><span class="n">01</span>Users &amp; channels</h2>
+    <ul>
+      <li><b>Citizens</b>, incl. basic phones, weak signal, little English.</li>
+      <li><b>Ward coordinator</b> reviews AI suggestions daily <span class="st prop">PROPOSED</span>; <b>officers</b> approve and update; <b>corporators</b> follow open cases.</li>
+      <li><b>Channels:</b> web and Android app <span class="st live">LIVE</span>; voice, volunteer-assisted entry, SMS <span class="st next">NEXT</span>.</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h2><span class="n">02</span>Inputs &amp; structured output</h2>
+    <p><b>In:</b> photo (required), GPS or hand-picked ward, category, optional text; voice note next. <b>Out</b> <span class="st next">NEXT</span>: one case record, never a chat reply:</p>
+    <div class="schema mono">{case_id, language, original_ref, problem, category, ward, ward_source, duplicates[], department, priority, reasons, missing_fields[], confidence, status, approved_by}</div>
+  </div>
+
+  <div class="box full">
+    <h2><span class="n">03</span>Pipeline: AI vs rules, with fallbacks</h2>
+    <table>
+      <tr><th style="width:15%">Stage</th><th style="width:9%">Done by</th><th style="width:49%">What happens</th><th style="width:17%">Fallback</th><th>Status</th></tr>
+      <tr><td>1 Receive</td><td>Rules</td><td>Photo, GPS or hand-picked ward, category, text; voice note next</td><td>Pick by hand</td><td><span class="st partial">PARTIAL</span></td></tr>
+      <tr><td>2 Understand</td><td>AI</td><td>Speech-to-text and translation; the original is always kept</td><td>Citizen types or picks</td><td><span class="st next">NEXT</span></td></tr>
+      <tr><td>3 Extract</td><td>AI</td><td>Fill the case schema with a confidence score</td><td>Keyword rules</td><td><span class="st next">NEXT</span></td></tr>
+      <tr><td>4 Locate &amp; dedupe</td><td>Rules</td><td>GPS → 31 ward polygons; same category within ~150 m flagged</td><td>Only an officer merges</td><td><span class="st partial">PARTIAL</span></td></tr>
+      <tr><td>5 Recommend</td><td>Rules + AI</td><td>Department from category × ward table; priority by published score</td><td>Coordinator queue</td><td><span class="st next">NEXT</span></td></tr>
+      <tr><td>6 Approve</td><td>Person</td><td>Officer accepts, edits or rejects each suggestion</td><td>—</td><td><span class="st next">NEXT</span></td></tr>
+      <tr><td>7 Act &amp; track</td><td>Person</td><td>Timeline, votes <span class="k-live">LIVE</span> · officer updates <span class="k-indev">IN DEVELOPMENT</span> · alerts <span class="k-next">NEXT</span></td><td>Manual updates</td><td><span class="st partial">PARTIAL</span></td></tr>
+      <tr><td>8 Audit &amp; learn</td><td>Rules</td><td>Log each AI suggestion and human change; corrections grow test set</td><td>—</td><td><span class="st next">NEXT</span></td></tr>
+    </table>
+    <p class="note"><b>Model candidates, not chosen or tested:</b> IndicConformer or Whisper (speech), IndicTrans2 (translation), an open-weight LLM. Free tiers only.</p>
+  </div>
+
+  <div class="box">
+    <h2><span class="n">04</span>Autonomy boundaries</h2>
+    <p><b>May:</b> transcribe, translate, fill the case, suggest category, department and priority with reasons, ask one clarifying question, flag duplicates.</p>
+    <p><b>Needs a person:</b> every assignment, merge and closure; any case below the confidence threshold (set in testing); sensitive or safety cases.</p>
+    <p><b>Never:</b> mark a case resolved; edit or delete a citizen’s words, voice or photo; claim official municipal registration; treat votes as proof.</p>
+  </div>
+
+  <div class="box">
+    <h2><span class="n">05</span>Privacy &amp; consent (compulsory)</h2>
+    <p><span class="k-live">LIVE:</span> no name, phone or email; random handle on the device; location by permission or picked ward; row-level security.</p>
+    <p><span class="k-indev">IN DEVELOPMENT:</span> admin-only write rules; image-only uploads up to 10 MB (written, not applied).</p>
+    <p><span class="k-next">NEXT:</span> consent per photo/voice; face and plate blur; metadata removal; retention; delete my data.</p>
+    <p><b>Public today:</b> photo, location, ward, text, handle (not yet blurred).</p>
+  </div>
+
+  <div class="box full">
+    <h2><span class="n">06</span>Failure modes and recovery</h2>
+    <table>
+      <tr><th style="width:15%">Failure</th><th style="width:47%">How we notice → what happens</th><th style="width:28%">Person takes over</th><th>Status</th></tr>
+      <tr><td><b>Language misread</b></td><td>Low confidence or “Not right” tap → one clarifying question</td><td>Reviewer hears the original</td><td><span class="st next">NEXT</span></td></tr>
+      <tr><td><b>Wrong category</b></td><td>Citizen or officer edits before routing; change logged</td><td>Officer confirms category</td><td><span class="st next">NEXT</span></td></tr>
+      <tr><td><b>Network failure</b></td><td>Failed send keeps the form <span class="k-live">LIVE</span> · offline queue, auto-sync <span class="k-next">NEXT</span></td><td>Not needed</td><td><span class="st partial">PARTIAL</span></td></tr>
+      <tr><td><b>Duplicates</b></td><td>Nearby same-category reports shown before submit <span class="k-live">LIVE</span></td><td>Only an officer merges</td><td><span class="st partial">PARTIAL</span></td></tr>
+      <tr><td><b>False “resolved”</b></td><td>Citizen confirm window; a dispute reopens the case</td><td>Supervisor; AI cannot close</td><td><span class="st next">NEXT</span></td></tr>
+      <tr><td><b>Wrong department</b></td><td>Officer rejects with a reason; routing table corrected</td><td>Officer approves assignment</td><td><span class="st next">NEXT</span></td></tr>
+      <tr><td><b>AI service down</b></td><td>Manual category picker still works <span class="k-live">LIVE</span>; AI runs later</td><td>Coordinator clears backlog</td><td><span class="st partial">PARTIAL</span></td></tr>
+      <tr><td><b>Spam or fake</b></td><td>No automatic check yet → rate limits, OTP, review hold <span class="k-next">NEXT</span></td><td>Moderator removes</td><td><span class="st next">NEXT</span></td></tr>
+    </table>
+    <p class="note">GPS spoofing is not detected. Checking that a point lies inside a ward is not anti-spoofing.</p>
+  </div>
+
+  <div class="box">
+    <h2><span class="n">07</span>Architecture</h2>
+    <ul>
+      <li>Next.js 14 web + Android (Capacitor), one codebase <span class="st live">LIVE</span></li>
+      <li>Supabase Postgres, storage, sign-in; row-level security <span class="st live">LIVE</span></li>
+      <li>Admin-only rules + officer console <span class="st indev">IN DEVELOPMENT</span></li>
+      <li>Leaflet + OSM; 31 ward polygons; ~150 m rule <span class="st live">LIVE</span></li>
+      <li>Python AI worker, Postgres job queue, routing table, AI log <span class="st next">NEXT</span></li>
+      <li>Municipal API and SMS, simulated first; no government system connected <span class="st next">NEXT</span></li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h2><span class="n">08</span>Pilot KPIs &amp; AI evaluation</h2>
+    <p><span class="st prop">PROPOSED</span> One Nashik ward, 8 weeks, baselines in weeks 1–2: acknowledge &lt;24 h · assign &lt;48 h · right department first time 85%+ · citizen-confirmed closures 70%+ · reopen rate falling.</p>
+    <p><span class="st next">NEXT</span> Labelled Marathi, Hindi and English test set (synthetic or consented): speech error rate · category precision and recall · routing accuracy vs human labels · duplicate precision · human agreement on priority · share sent to a person.</p>
+    <p class="note"><b>No results yet.</b> Nothing here is a measured outcome.</p>
+  </div>
+
+</div>
+
+<p class="motto">AI recommends. Humans decide. Citizens can challenge. <span class="foot">Team Sevak · labels match the pitch deck · synthetic data only</span></p>
+
+</body>
+</html>

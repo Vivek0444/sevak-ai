@@ -1,0 +1,29 @@
+<section id="agent" class="dark" data-transition="fade">
+<p class="eyebrow in" style="--i:0">AI architecture &amp; differentiation</p>
+<h2 class="title in" style="--i:1">AI suggests, rules check, people approve</h2>
+<div class="arow">
+<div class="stages">
+<div class="stage in" style="--i:2"><p class="snum">1</p><div class="sname"><h3 class="h">Receive</h3><p class="by">Rules</p></div><p class="swhat">Photo, GPS and category today; voice note next. Location only with phone permission.</p><p class="st partial">PARTIAL</p></div>
+<div class="stage in" style="--i:3"><p class="snum">2</p><div class="sname"><h3 class="h">Understand</h3><p class="by">AI</p></div><p class="swhat">Speech-to-text, then translation into one working language; the original is kept.</p><p class="st next">NEXT</p></div>
+<div class="stage in" style="--i:4"><p class="snum">3</p><div class="sname"><h3 class="h">Extract</h3><p class="by">AI</p></div><p class="swhat">Fill a fixed case form with a confidence score. Bad output falls back to keyword rules.</p><p class="st next">NEXT</p></div>
+<div class="stage in" style="--i:5"><p class="snum">4</p><div class="sname"><h3 class="h">Locate &amp; dedupe</h3><p class="by">Rules, AI next</p></div><p class="swhat">GPS to ward map; same category within ~150 m today. Text and photo similarity next.</p><p class="st partial">PARTIAL</p></div>
+<div class="stage in" style="--i:6"><p class="snum">5</p><div class="sname"><h3 class="h">Recommend</h3><p class="by">Rules + AI</p></div><p class="swhat">Department from a category × ward table; priority from a published score. AI writes the reason.</p><p class="st next">NEXT</p></div>
+<div class="stage in" style="--i:7"><p class="snum">6</p><div class="sname"><h3 class="h">Approve</h3><p class="by">Person</p></div><p class="swhat">An officer accepts, edits or rejects every suggestion before anything is assigned.</p><p class="st next">NEXT</p></div>
+<div class="stage in" style="--i:8"><p class="snum">7</p><div class="sname"><h3 class="h">Act &amp; track</h3><p class="by">Person + rules</p></div><p class="swhat">Public status timeline today; officer updates being finished; alerts next.</p><p class="st partial">PARTIAL</p></div>
+<div class="stage in" style="--i:9"><p class="snum">8</p><div class="sname"><h3 class="h">Audit &amp; learn</h3><p class="by">Rules</p></div><p class="swhat">Log each AI suggestion and each human change; corrections grow the test set.</p><p class="st next">NEXT</p></div>
+</div>
+<div class="trace in" style="--i:5">
+<p class="trace-label">ILLUSTRATIVE · synthetic trace</p>
+<p class="code">{<br>&#160;"case": "SYN-0007",<br>&#160;"lang": "mr",<br>&#160;"problem": "garbage",<br>&#160;"category": "sanitation",<br>&#160;"ward": 13,<br>&#160;"ward_by": "gps_rule",<br>&#160;"duplicates": [],<br>&#160;"dept": "solid_waste",<br>&#160;"dept_by": "routing_table",<br>&#160;"priority": "medium",<br>&#160;"missing": ["lane"],<br>&#160;"confidence": 0.62,<br>&#160;"status": "needs_review"<br>}</p>
+<p class="trace-note">Below threshold: waits for an officer. Not real system output.</p>
+</div>
+</div>
+<div class="foot"><p class="fl">AI = model output · Rules = fixed logic we publish · Person = an accountable human · labels as on slide 4</p><p class="fl">05</p></div>
+<aside>This slide answers the judges’ first question: why is this an agent and not a chatbot or a form put online?
+
+Read the right-hand column of labels. Only two stages use a model: understanding speech and language, and filling the case form. Locating the ward, spotting nearby duplicates, choosing the department and scoring priority are rules we can publish and audit. Approval is always a person. The AI writes the reason for a suggestion; it does not decide.
+
+Status: receiving and duplicate checks are partial today, the officer side is being finished, and every AI stage is next. We do not claim any accuracy yet.
+
+The trace on the right is a synthetic example of the record we will store for each case. It shows where every value came from, and because the confidence is below our threshold the case waits for an officer. Model choices are candidates still to be tested, not final. (About 35 seconds.)</aside>
+</section>
