@@ -20,8 +20,8 @@ export function BottomNav() {
   return (
     <>
     {/* Keeps page content clear of the fixed bar (only where the bar is shown). */}
-    <div aria-hidden className="h-[calc(4rem+env(safe-area-inset-bottom))] sm:hidden" />
-    <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-card pb-[env(safe-area-inset-bottom)] sm:hidden">
+    <div aria-hidden className="h-[calc(4rem+env(safe-area-inset-bottom))]" />
+    <nav className="fixed bottom-0 left-1/2 z-40 w-full max-w-[480px] -translate-x-1/2 border-t border-line bg-card pb-[env(safe-area-inset-bottom)]">
       <div className="grid grid-cols-5">
         {ITEMS.map(({ href, label, icon: Icon }) => {
           const active =

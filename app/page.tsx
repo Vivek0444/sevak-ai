@@ -37,7 +37,7 @@ export default function RoleChooser() {
           <span className="text-saffron">Track them to the fix.</span>
         </h1>
         <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-white/75">
-          Nashik’s civic issue platform, covering all 31 wards. Tell us who you are to continue.
+          Nashik’s civic issue platform, covering all 31 wards. Choose how you want to log in.
         </p>
 
         <div className="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-5">
@@ -46,14 +46,14 @@ export default function RoleChooser() {
             icon={<Users size={26} />}
             iconClass="bg-sky/15 text-sky"
             eyebrow="For residents"
-            title="I’m a citizen"
+            title="Citizen / user"
             text="Report a problem in your area, support reports by others, and follow each one until it’s fixed. No sign-up needed."
             points={[
               { icon: <Camera size={15} />, text: 'Report with a photo and location' },
               { icon: <ThumbsUp size={15} />, text: 'Upvote problems that affect you' },
               { icon: <MapPin size={15} />, text: 'See every issue on the ward map' },
             ]}
-            cta="Continue as citizen"
+            cta="Log in as user"
             ctaClass="bg-sky text-white group-hover:bg-sky/90"
           />
           <RoleCard
@@ -61,14 +61,14 @@ export default function RoleChooser() {
             icon={<Landmark size={26} />}
             iconClass="bg-saffron/15 text-saffron"
             eyebrow="For corporators & ward officers"
-            title="I’m a corporator / officer"
+            title="Corporator / officer"
             text="Open the ward dashboard: every problem citizens have reported, ranked by urgency, with status updates and after-photos."
             points={[
               { icon: <ClipboardList size={15} />, text: 'Work queue ranked by priority' },
               { icon: <ShieldCheck size={15} />, text: 'Accept, update and resolve issues' },
               { icon: <MapPin size={15} />, text: 'Filter to your own ward' },
             ]}
-            cta="Sign in to dashboard"
+            cta="Log in as corporator / officer"
             ctaClass="bg-saffron text-white group-hover:bg-saffron/90"
           />
         </div>

@@ -3,6 +3,16 @@ import type { Config } from 'tailwindcss';
 const config: Config = {
   content: ['./app/**/*.{ts,tsx}', './components/**/*.{ts,tsx}', './lib/**/*.{ts,tsx}'],
   theme: {
+    // SEVAK is a phone-first app: the website shows the same phone layout at every screen
+    // width (in a centred phone-width column on laptops), so the wide-screen breakpoints
+    // are pushed out of reach and every `sm:`/`md:`/`lg:` class stays inactive.
+    screens: {
+      sm: '100000px',
+      md: '100001px',
+      lg: '100002px',
+      xl: '100003px',
+      '2xl': '100004px',
+    },
     extend: {
       colors: {
         navy: '#003580',

@@ -3,7 +3,8 @@
 @tailwind utilities;
 
 body {
-  background-color: #f5f7fa;
+  /* Outside the phone-width app column on laptops and tablets */
+  background-color: #dfe4ec;
   color: #1a1a2e;
 }
 

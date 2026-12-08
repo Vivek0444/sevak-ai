@@ -21,8 +21,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body className={`${inter.variable} font-sans antialiased`}>
-        {children}
-        <BottomNav />
+        <div className="relative mx-auto min-h-screen w-full max-w-[480px] bg-bg shadow-[0_0_48px_rgba(0,20,60,0.14)]">
+          {children}
+          <BottomNav />
+        </div>
       </body>
     </html>
   );
