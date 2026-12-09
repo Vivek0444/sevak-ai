@@ -4,6 +4,20 @@ Civic issue-tracking web app for Nashik Municipal Corporation: citizens report p
 photo + GPS location, track them on a public map and feed, and escalated issues (50+ upvotes)
 are surfaced for corporator follow-up.
 
+## Code Relay 5.0 submission · Team Sevak
+
+| | |
+|---|---|
+| Live demo | https://sevak-ai-six.vercel.app |
+| Demo video (2:39) | https://www.loom.com/share/fa0cd641904b450da0234208fcff8887 |
+| Pitch deck (PDF) | https://sevak-ai-six.vercel.app/pitch-deck.pdf |
+| Agent Card (PDF) | https://sevak-ai-six.vercel.app/agent-card.pdf |
+| Source code | https://github.com/Vivek0444/sevak-ai |
+
+On the live demo, choose **Log in as user** to report and track issues, or
+**Log in as corporator / officer** → **Preview the dashboard (read-only)** to see the officer dashboard.
+Deck and Agent Card sources are in [`docs/`](docs/).
+
 ## Setup
 
 ```bash
@@ -16,14 +30,14 @@ Open http://localhost:3000
 
 ## Pages
 
-- `/` — landing page with live stats
+- `/` — first screen: log in as a user or as a corporator / officer
 - `/feed` — filterable issue feed (For You / Nearby / My Ward / Most Voted / Recent)
 - `/report` — citizen issue submission (photo, GPS location, category)
 - `/map` — ward map with issue markers and ward-wise details
 - `/issue?id=…` — issue detail, timeline, comments
 - `/escalated` — issues past the 50-vote threshold + ward-wise analytics
 - `/sevaks`, `/sevaks/profile?id=…` — corporator directory and profiles
-- `/login`, `/admin`, `/admin/issue?id=…` — sevak login and issue management
+- `/login`, `/admin`, `/admin/issue?id=…` — officer sign-in, ward dashboard (`/admin?preview=1` is a read-only preview) and issue management
 
 The site is a static export (`output: 'export'` in `next.config.js`): `npm run build:web` writes
 plain HTML/JS to `out/`, and every page loads its data from Supabase in the browser. That is
