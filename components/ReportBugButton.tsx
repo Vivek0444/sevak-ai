@@ -1,13 +1,15 @@
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Bug, Instagram, Mail, X } from 'lucide-react';
+import { useBackToClose } from '@/lib/native';
 
 const SUPPORT_EMAIL = 'tejaspatil9284@gmail.com';
 const INSTAGRAM_URL = 'https://www.instagram.com/tejas.patil_13?igsh=aG8zOTVlZThtb3Fo&utm_source=qr';
 
 export function ReportBugButton({ className }: { className?: string }) {
   const [open, setOpen] = useState(false);
+  useBackToClose(open, useCallback(() => setOpen(false), []));
 
   return (
     <>

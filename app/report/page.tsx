@@ -176,7 +176,8 @@ function ReportForm() {
         .single();
       if (insertError) throw insertError;
 
-      router.push(`/feed?posted=${data.id}`);
+      // replace, not push: Back from the feed shouldn't reopen the form that was just sent
+      router.replace(`/feed?posted=${data.id}`);
     } catch (err) {
       setError(
         err instanceof Error

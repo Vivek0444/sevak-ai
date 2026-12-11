@@ -1,3 +1,5 @@
+import { Capacitor } from '@capacitor/core';
+
 export interface GeoResult {
   latitude: number;
   longitude: number;
@@ -53,14 +55,26 @@ export async function getCurrentLocation(): Promise<GeoResult> {
   throw 'unavailable' as GeoErrorReason;
 }
 
-/** Human-readable explanation + fix for a failed location request. */
+/** Human-readable explanation + fix for a failed location request (worded for the app or the browser). */
 export function geoErrorMessage(reason: GeoErrorReason): string {
+  const app = Capacitor.isNativePlatform();
   switch (reason) {
     case 'unsupported':
       return 'Location is not supported on this device.';
     case 'denied':
-      return 'Location access was denied. Allow location access for this site in your browser settings, then retry.';
+      return app
+        ? 'Location permission is off for SEVAK. Open phone Settings → Apps → SEVAK → Permissions → Location, choose "Allow", then retry.'
+        : 'Location access was denied. Allow location access for this site in your browser settings, then retry.';
     case 'unavailable':
-      return 'Could not get your location. On Mac, check System Settings → Privacy & Security → Location Services — make sure it is turned on and your browser is allowed, then retry.';
+      return app
+        ? 'Could not get your location. Turn on Location (GPS) from the quick settings, step outdoors or near a window, then retry.'
+        : 'Could not get your location. On Mac, check System Settings → Privacy & Security → Location Services — make sure it is turned on and your browser is allowed, then retry.';
   }
+}
+
+/** Shown before the first location request. */
+export function geoPromptHint(): string {
+  return Capacitor.isNativePlatform()
+    ? 'Tap "Allow" when your phone asks for location.'
+    : 'Your browser may prompt for permission — refresh after allowing.';
 }

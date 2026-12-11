@@ -124,3 +124,31 @@ body {
     opacity: 0;
   }
 }
+
+/* Older Android WebViews (Chromium 124 and below) give <button> `align-items: flex-start`, which
+   shrank the role cards' "Log in as…" bars to their text. Current Chrome stretches; match it. */
+@layer base {
+  button {
+    align-items: stretch;
+  }
+}
+
+/* ---- Android app only (html.native is set in app/layout.tsx before the page draws) ---- */
+html.native {
+  -webkit-tap-highlight-color: transparent; /* no grey flash on every tap */
+}
+html.native body {
+  overscroll-behavior-y: none; /* no browser-style bounce/glow past the page ends */
+}
+html.native button,
+html.native nav,
+html.native a {
+  -webkit-user-select: none; /* long-pressing a button shouldn't select its label */
+  user-select: none;
+}
+html.native .web-only {
+  display: none !important; /* website parts, e.g. the footer, that an app doesn't show */
+}
+html.native.keyboard-open .bottom-nav {
+  display: none; /* the on-screen keyboard is up: don't let the tab bar cover the field being typed in */
+}

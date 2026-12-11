@@ -1,6 +1,7 @@
 'use client';
 
 import { DependencyList, useCallback, useEffect, useState } from 'react';
+import { isOffline, ONLINE_EVENT } from './native';
 
 /**
  * Load data in the browser (the mobile app has no server), re-running when deps change.
@@ -21,9 +22,8 @@ export function useData<T>(
     let cancelled = false;
     setLoading(true);
     setError(false);
-    // Phone knows it's offline → say so now instead of waiting ~12s for Supabase's retries.
-    const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
-    (offline ? Promise.reject(new Error('offline')) : load())
+    // Phone knows it's offline → say so now instead of waiting ~20s for the request to time out.
+    (isOffline() ? Promise.reject(new Error('offline')) : load())
       .then((result) => {
         if (!cancelled) setData(result);
       })
@@ -41,6 +41,17 @@ export function useData<T>(
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [...deps, attempt]);
+
+  // Connection came back after a failed load → try again by itself.
+  useEffect(() => {
+    if (!error) return;
+    window.addEventListener(ONLINE_EVENT, reload);
+    window.addEventListener('online', reload);
+    return () => {
+      window.removeEventListener(ONLINE_EVENT, reload);
+      window.removeEventListener('online', reload);
+    };
+  }, [error, reload]);
 
   return { data, loading, error, reload };
 }

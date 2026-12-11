@@ -13,6 +13,8 @@
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
         <item name="android:background">@null</item>
+        <!-- Fills the strips behind the status bar and gesture bar: SEVAK navy, to match the app header -->
+        <item name="android:windowBackground">@color/sevak_navy</item>
     </style>
 
 

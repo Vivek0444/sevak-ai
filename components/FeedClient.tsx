@@ -5,7 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import { CheckCircle2, FileText, MapPin } from 'lucide-react';
 import { IssueCard } from './IssueCard';
 import { NASHIK_WARDS, distanceKm, findWardForLocation } from '@/lib/wards';
-import { getCurrentLocation, geoErrorMessage, GeoErrorReason } from '@/lib/geolocation';
+import { getCurrentLocation, geoErrorMessage, geoPromptHint, GeoErrorReason } from '@/lib/geolocation';
 import { wardNumber } from '@/lib/format';
 import { Issue } from '@/types';
 
@@ -167,7 +167,7 @@ export function FeedClient({ issues }: { issues: Issue[] }) {
             {locationError ? 'Could not get your location' : 'Allow location access to see nearby complaints'}
           </p>
           <p className="mt-0.5 text-[12px] text-muted">
-            {locationError ? geoErrorMessage(locationError) : 'Your browser may prompt for permission — refresh after allowing.'}
+            {locationError ? geoErrorMessage(locationError) : geoPromptHint()}
           </p>
           {locationError && (
             <button

@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Share2, Check } from 'lucide-react';
 import { publicUrl } from '@/lib/format';
+import { shareLink } from '@/lib/native';
 
 export function ShareButton({ title, url, size = 'md' }: { title: string; url?: string; size?: 'sm' | 'md' }) {
   const [copied, setCopied] = useState(false);
@@ -17,14 +18,8 @@ export function ShareButton({ title, url, size = 'md' }: { title: string; url?: 
         ? url
         : publicUrl(url);
 
-    if (typeof navigator !== 'undefined' && navigator.share) {
-      try {
-        await navigator.share({ title, url: shareUrl });
-        return;
-      } catch {
-        // user cancelled — fall through to copy
-      }
-    }
+    // The app opens the phone's share sheet (WhatsApp, SMS…); browsers use the Web Share API.
+    if (await shareLink(title, shareUrl)) return;
 
     try {
       await navigator.clipboard.writeText(shareUrl);

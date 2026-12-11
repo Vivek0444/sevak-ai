@@ -3,7 +3,7 @@ import { SevakLogo } from './SevakLogo';
 
 export function Footer() {
   return (
-    <footer className="border-t border-line bg-card">
+    <footer className="web-only border-t border-line bg-card">
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         <div className="flex flex-col items-start justify-between gap-8 sm:flex-row">
           <div>

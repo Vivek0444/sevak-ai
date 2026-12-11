@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
+import { useBackToClose } from '@/lib/native';
 
 const LINKS = [
   { href: '/map', label: 'Map' },
@@ -13,6 +14,7 @@ const LINKS = [
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
+  useBackToClose(open, useCallback(() => setOpen(false), []));
 
   return (
     <div className="sm:hidden">
